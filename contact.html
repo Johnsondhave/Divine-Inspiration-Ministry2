@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Divine Inspiration Ministry</title>
+  <meta name="description" content="Contact Divine Inspiration Ministry, Kano State, Nigeria. Reach Very Reverend Father Augustine Nnadi by phone, WhatsApp, or email." />
+  <link rel="icon" type="image/jpeg" href="assets/images/logo/ministry-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* Contact page extras */
+    .contact-page { background: var(--off-white); }
+
+    .contact-info-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+      margin-bottom: 4rem;
+    }
+
+    .info-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--gold);
+      transition: var(--transition);
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .info-card-icon {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .info-card h4 {
+      font-family: var(--font-accent);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .info-card p,
+    .info-card a {
+      font-size: 0.93rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+      transition: var(--transition);
+    }
+
+    .info-card a:hover { color: var(--navy); }
+
+    .info-card .cta-link {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-family: var(--font-accent);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      border-bottom: 1px solid transparent;
+      transition: var(--transition);
+    }
+
+    .info-card .cta-link:hover {
+      border-bottom-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .contact-main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    /* Embedded map iframe area */
+    .map-embed {
+      margin-top: 2rem;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--neutral);
+    }
+
+    .map-embed iframe {
+      width: 100%;
+      height: 240px;
+      border: none;
+      display: block;
+      filter: grayscale(20%);
+    }
+
+    /* Prayer request highlight */
+    .prayer-box {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .prayer-box h4 {
+      font-family: var(--font-display);
+      color: var(--white);
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .prayer-box p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 1.2rem;
+      line-height: 1.65;
+    }
+
+    .giving-section {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      padding: 5rem 0;
+      text-align: center;
+    }
+
+    .giving-section .section-title { color: var(--white); }
+    .giving-section .section-subtitle { color: rgba(255,255,255,0.65); }
+
+    .giving-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+      margin: 2.5rem 0;
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .giving-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: var(--radius-md);
+      padding: 1.8rem 1.2rem;
+      transition: var(--transition);
+    }
+
+    .giving-card:hover {
+      background: rgba(201,168,76,0.1);
+      border-color: rgba(201,168,76,0.4);
+      transform: translateY(-3px);
+    }
+
+    .giving-card-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+
+    .giving-card h4 {
+      font-family: var(--font-accent);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.4rem;
+    }
+
+    .giving-card p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .contact-info-cards { grid-template-columns: 1fr; }
+      .contact-main-grid { grid-template-columns: 1fr; }
+      .giving-options { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .contact-info-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/images/logo/ministry-logo.jpg" alt="Divine Inspiration Ministry Logo" />
+        <div class="nav-logo-text">
+          <span class="nav-logo-name">Divine Inspiration Ministry</span>
+          <span class="nav-logo-abbr">Fiat Voluntas Tuas, Domine</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="messages.html">Messages</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="contact.html" class="nav-cta">Give Now</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="messages.html">Messages</a>
+      <a href="events.html">Events</a>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html">Give Now</a>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="sep">›</span>
+        <span class="current">Contact</span>
+      </div>
+      <h1 class="page-hero-title">Get in Touch</h1>
+      <p class="page-hero-subtitle">
+        We would love to hear from you. Reach out for prayer, partnership,
+        enquiries, or to connect with our community.
+      </p>
+    </div>
+  </div>
+
+  <!-- CONTACT PAGE MAIN -->
+  <section class="contact-page">
+    <div class="container">
+
+      <!-- Info Cards Row -->
+      <div class="contact-info-cards" style="margin-top:0; padding-top:4rem;">
+
+        <div class="info-card reveal">
+          <div class="info-card-icon">📞</div>
+          <h4>Call Us</h4>
+          <p><a href="tel:+2348032360440">+234 803 236 0440</a></p>
+          <a href="tel:+2348032360440" class="cta-link">Call Now →</a>
+        </div>
+
+        <div class="info-card reveal" data-delay="1">
+          <div class="info-card-icon">💬</div>
+          <h4>WhatsApp</h4>
+          <p><a href="https://wa.me/2348032360440" target="_blank" rel="noopener">+234 803 236 0440</a></p>
+          <a href="https://wa.me/2348032360440" target="_blank" rel="noopener" class="cta-link">Chat Now →</a>
+        </div>
+
+        <div class="info-card reveal" data-delay="2">
+          <div class="info-card-icon">✉</div>
+          <h4>Email Us</h4>
+          <p><a href="mailto:info@divineinspirationministry.org">info@divineinspirationministry.org</a></p>
+          <a href="mailto:info@divineinspirationministry.org" class="cta-link">Send Email →</a>
+        </div>
+
+      </div>
+
+      <!-- Main Contact Grid -->
+      <div class="contact-main-grid">
+
+        <!-- Left: Info + Map -->
+        <div class="reveal">
+          <span class="section-label">Ministry Location</span>
+          <h2 class="section-title" style="font-size:1.8rem;">Find Us</h2>
+          <div class="gold-rule"></div>
+
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-icon">📍</div>
+              <div class="contact-item-text">
+                <span class="contact-item-label">Physical Address</span>
+                <div class="contact-item-value">
+                  Divine Inspiration Ministry,<br />
+                  Kano State, Nigeria
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">🕐</div>
+              <div class="contact-item-text">
+                <span class="contact-item-label">Sunday Service</span>
+                <div class="contact-item-value">9:00 AM — Every Sunday</div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">📞</div>
+              <div class="contact-item-text">
+                <span class="contact-item-label">Phone / WhatsApp</span>
+                <div class="contact-item-value">
+                  <a href="tel:+2348032360440">+234 803 236 0440</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">✉</div>
+              <div class="contact-item-text">
+                <span class="contact-item-label">Email</span>
+                <div class="contact-item-value">
+                  <a href="mailto:info@divineinspirationministry.org">
+                    info@divineinspirationministry.org
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- WhatsApp Button -->
+          <a href="https://wa.me/2348032360440" target="_blank" rel="noopener" class="whatsapp-btn" style="margin-bottom:0;">
+            💬&ensp;Open WhatsApp Chat
+          </a>
+
+          <!-- Google Maps Embed -->
+          <div class="map-embed">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d496304.55!2d8.5227!3d11.9964!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x11ae8200d2100001%3A0x5f47d0a39e8ea0e4!2sKano%2C%20Nigeria!5e0!3m2!1sen!2sng!4v1699999999999!5m2!1sen!2sng"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Divine Inspiration Ministry — Kano State, Nigeria"
+            ></iframe>
+          </div>
+
+          <!-- Prayer Box -->
+          <div class="prayer-box">
+            <h4>🙏 Submit a Prayer Request</h4>
+            <p>
+              Need prayer? Fill in the contact form and select "Prayer Request"
+              as the subject. Very Reverend Father Augustine Nnadi and the
+              ministry team will pray with and for you.
+            </p>
+            <a href="#contact-form" class="btn btn-primary" style="font-size:0.72rem; padding:0.7rem 1.4rem;">
+              Submit Prayer Request
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Right: Contact Form -->
+        <div class="contact-form-wrap reveal" data-delay="1" id="contact-form">
+          <h3>Send Us a Message</h3>
+          <p>
+            Whether it's a prayer request, a general enquiry, or partnership
+            interest — we'd love to hear from you. We'll respond as soon as possible.
+          </p>
+
+          <form class="contact-form" novalidate>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name *</label>
+                <input type="text" id="firstName" name="firstName" placeholder="Your first name" required />
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" placeholder="Your last name" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="your@email.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+234 …" />
+            </div>
+
+            <div class="form-group">
+              <label for="country">Country</label>
+              <input type="text" id="country" name="country" placeholder="Nigeria" />
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject *</label>
+              <select id="subject" name="subject" required>
+                <option value="">— Please select a subject —</option>
+                <option value="prayer">Prayer Request</option>
+                <option value="general">General Enquiry</option>
+                <option value="event">Event Information</option>
+                <option value="giving">Giving / Partnership</option>
+                <option value="media">Media &amp; Collaboration</option>
+                <option value="testimony">Testimony / Feedback</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Your Message *</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Share your message, prayer request, or enquiry here…"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group" style="display:flex;align-items:flex-start;gap:0.7rem;">
+              <input type="checkbox" id="consent" name="consent" style="width:auto;margin-top:3px;accent-color:var(--gold);" />
+              <label for="consent" style="font-size:0.82rem;color:var(--text-mid);text-transform:none;letter-spacing:0;line-height:1.5;cursor:pointer;">
+                I agree to be contacted by Divine Inspiration Ministry regarding my enquiry.
+              </label>
+            </div>
+
+            <button type="submit" class="form-submit">
+              Send Message
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GIVING SECTION -->
+  <section class="giving-section" id="give">
+    <div class="container">
+      <span class="section-label" style="color:var(--gold-light);">Support the Ministry</span>
+      <h2 class="section-title">Partner With Us</h2>
+      <div class="gold-rule centered"></div>
+      <p class="section-subtitle">
+        Your generous support helps Divine Inspiration Ministry continue its
+        work of proclaiming the Gospel, creating inspirational content, and
+        reaching more souls for Christ.
+      </p>
+
+      <div class="giving-options">
+        <div class="giving-card reveal">
+          <div class="giving-card-icon">🙏</div>
+          <h4>Prayer Partnership</h4>
+          <p>Commit to pray regularly for the ministry and its mission. Your intercession is invaluable.</p>
+        </div>
+        <div class="giving-card reveal" data-delay="1">
+          <div class="giving-card-icon">💛</div>
+          <h4>Financial Giving</h4>
+          <p>Support the ministry financially to help sustain programmes, events, and media outreach.</p>
+        </div>
+        <div class="giving-card reveal" data-delay="2">
+          <div class="giving-card-icon">📢</div>
+          <h4>Share the Message</h4>
+          <p>Follow, like, and share our content on social media to help spread the Word further.</p>
+        </div>
+      </div>
+
+      <p style="font-size:0.9rem;color:rgba(255,255,255,0.5);max-width:460px;margin:0 auto 1.5rem;">
+        To discuss partnership or financial giving, please reach out directly via
+        WhatsApp or email and we will be glad to assist you.
+      </p>
+
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="https://wa.me/2348032360440" target="_blank" rel="noopener" class="whatsapp-btn">
+          💬&ensp;WhatsApp to Give
+        </a>
+        <a href="mailto:info@divineinspirationministry.org" class="btn btn-outline">
+          Email the Ministry
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCRIPTURE QUOTE -->
+  <div class="scripture-quote" style="background:var(--off-white);padding:4rem 0;">
+    <div class="container">
+      <p class="quote-text reveal" style="color:var(--navy);">
+        "And whatever you ask in prayer, you will receive,
+        <em>if you have faith.</em>"
+      </p>
+      <p class="quote-ref">— Matthew 21:22</p>
+    </div>
+  </div>
+
+  <!-- SOCIAL STRIP -->
+  <div class="social-strip">
+    <div class="container">
+      <p class="social-strip-title">Connect With Us Online</p>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/austin.nnadi.1999" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/fr_nnadi_music_and_inspiration" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://youtube.com/@augustinennadi9579" target="_blank" rel="noopener" class="social-icon" aria-label="YouTube">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="var(--navy)"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <img src="assets/images/logo/ministry-logo.jpg" alt="Divine Inspiration Ministry" />
+            <span class="footer-logo-text">Divine Inspiration<br />Ministry</span>
+          </a>
+          <p class="footer-tagline">
+            "Fiat Voluntas Tuas, Domine —<br />Let your will be done, Oh Lord."
+          </p>
+          <p class="footer-body">
+            A Spirit-filled Catholic ministry in Kano State, Nigeria, dedicated to
+            proclaiming the Gospel and inspiring lives through the Word of God.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About the Ministry</a></li>
+            <li><a href="messages.html">Messages &amp; Sermons</a></li>
+            <li><a href="events.html">Events &amp; Programs</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Media</h4>
+          <ul>
+            <li><a href="https://www.facebook.com/austin.nnadi.1999" target="_blank" rel="noopener">Facebook Page</a></li>
+            <li><a href="https://www.instagram.com/fr_nnadi_music_and_inspiration" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://youtube.com/@augustinennadi9579" target="_blank" rel="noopener">YouTube Channel</a></li>
+            <li><a href="messages.html">Latest Messages</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">
+            <span class="icon">📍</span>
+            <span>Kano State, Nigeria</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">📞</span>
+            <a href="tel:+2348032360440">+234 803 236 0440</a>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">💬</span>
+            <a href="https://wa.me/2348032360440" target="_blank" rel="noopener">WhatsApp Us</a>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">✉</span>
+            <a href="mailto:info@divineinspirationministry.org">info@divineinspirationministry.org</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          &copy; 2025 <strong>Divine Inspiration Ministry</strong>. All rights reserved.
+          Led by Very Reverend Father Augustine Nnadi.
+        </p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
